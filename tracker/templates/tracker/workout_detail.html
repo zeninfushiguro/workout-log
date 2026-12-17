@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>{{ workout.date }}</h1>
+<h1>{{ workout.title }}</h1>
+<p>{{ workout.date }}</p>
 <p>{{ workout.notes }}</p>
 <a href="{% url 'workout_update' workout.pk %}">Edit</a>
 <a href="{% url 'workout_delete' workout.pk %}">Delete</a>

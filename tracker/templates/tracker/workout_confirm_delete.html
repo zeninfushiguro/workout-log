@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Delete {{ workout.date }}?</h1>
+<h1>Delete {{ workout.title }}?</h1>
 <form method="post">
   {% csrf_token %}
   <button type="submit">Yes, delete</button>

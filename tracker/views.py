@@ -26,7 +26,7 @@ class ProfileView(OwnWorkoutsMixin, ListView):
     context_object_name = "workouts"
 
     def get_queryset(self):
-        return super().get_queryset().order_by("-date")
+        return super().get_queryset().order_by("-date", "-id")
 
 
 class WorkoutCreateView(LoginRequiredMixin, CreateView):

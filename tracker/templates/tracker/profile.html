@@ -5,7 +5,7 @@
 <ul>
   {% for w in workouts %}
     <li>
-      <a href="{% url 'workout_detail' w.pk %}">{{ w.date }}</a>
+      <a href="{% url 'workout_detail' w.pk %}">{{ w.title }} - {{ w.date }}</a>
       <a href="{% url 'workout_update' w.pk %}">Edit</a>
       <a href="{% url 'workout_delete' w.pk %}">Delete</a>
     </li>

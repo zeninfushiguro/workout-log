@@ -5,7 +5,7 @@ from .models import Exercise, Workout, WorkoutSet
 class WorkoutForm(forms.ModelForm):
     class Meta:
         model = Workout
-        fields = ["date", "notes"]
+        fields = ["title", "date", "notes"]
         widgets = {
             "date": forms.DateInput(attrs={"type": "date"}),
         }
