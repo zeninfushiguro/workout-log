@@ -18,8 +18,8 @@ Requires Python 3.12 or newer.
 
 ```
 git clone https://github.com/zeninfushiguro/workout-log.git
-cd <repo folder>
-python3 -m venv venv
+cd workout-log
+python3.13 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
