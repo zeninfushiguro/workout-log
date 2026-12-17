@@ -10,7 +10,7 @@ A Django website where users log workouts, track exercises, and record sets (rep
 
 ## Models
 - `Exercise`: name and muscle group, owned by a user
-- `Workout`: date and notes, owned by a user
+- `Workout`: title, date and notes, owned by a user
 - `WorkoutSet`: belongs to a workout and an exercise, with reps and weight
 
 ## Run locally
