@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ workout.date }}</h1>
+<p>{{ workout.notes }}</p>
+<a href="{% url 'workout_update' workout.pk %}">Edit</a>
+<a href="{% url 'workout_delete' workout.pk %}">Delete</a>
+<a href="{% url 'profile' %}">Back</a>
+
+<h2>Sets</h2>
+<a href="{% url 'set_create' workout.pk %}">Add set</a>
+<ul>
+  {% for s in workout.sets.all %}
+    <li>
+      {{ s }}
+      <a href="{% url 'set_delete' s.pk %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No sets yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

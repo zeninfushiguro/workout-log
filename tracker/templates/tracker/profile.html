@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ user.username }}'s Workouts</h1>
+<a href="{% url 'workout_create' %}">Log a workout</a>
+<ul>
+  {% for w in workouts %}
+    <li>
+      <a href="{% url 'workout_detail' w.pk %}">{{ w.date }}</a>
+      <a href="{% url 'workout_update' w.pk %}">Edit</a>
+      <a href="{% url 'workout_delete' w.pk %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No workouts yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Workout Log</h1>
+<p>Track your workouts, edit them, and see your history.</p>
+{% if user.is_authenticated %}
+  <p>Welcome back, {{ user.username }}.</p>
+  <a href="{% url 'profile' %}">Go to my workouts</a>
+{% else %}
+  <a href="{% url 'signup' %}">Sign up</a> or <a href="{% url 'login' %}">log in</a> to get started.
+{% endif %}
+{% endblock %}

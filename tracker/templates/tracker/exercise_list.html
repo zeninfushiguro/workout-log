@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Exercises</h1>
+<a href="{% url 'exercise_create' %}">Add exercise</a>
+<ul>
+  {% for e in exercises %}
+    <li>
+      {{ e.name }} ({{ e.muscle_group }})
+      <a href="{% url 'exercise_update' e.pk %}">Edit</a>
+      <a href="{% url 'exercise_delete' e.pk %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No exercises yet. Add one before logging sets.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
