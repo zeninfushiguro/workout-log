@@ -17,7 +17,7 @@ A Django website where users log workouts, track exercises, and record sets (rep
 Requires Python 3.12 or newer.
 
 ```
-git clone <your repo URL>
+git clone https://github.com/zeninfushiguro/workout-log.git
 cd <repo folder>
 python3 -m venv venv
 source venv/bin/activate
