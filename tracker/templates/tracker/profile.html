@@ -4,10 +4,15 @@
 <a href="{% url 'workout_create' %}">Log a workout</a>
 <ul>
   {% for w in workouts %}
-    <li>
-      <a href="{% url 'workout_detail' w.pk %}">{{ w.title }} - {{ w.date }}</a>
-      <a href="{% url 'workout_update' w.pk %}">Edit</a>
-      <a href="{% url 'workout_delete' w.pk %}">Delete</a>
+    <li class="workout-card">
+      <a class="workout-main" href="{% url 'workout_detail' w.pk %}">
+        <span class="workout-title">{{ w.title }}</span>
+        <span class="workout-date">{{ w.date }} · {{ w.sets.count }} set{{ w.sets.count|pluralize }}</span>
+      </a>
+      <span class="card-actions">
+        <a href="{% url 'workout_update' w.pk %}">Edit</a>
+        <a href="{% url 'workout_delete' w.pk %}">Delete</a>
+      </span>
     </li>
   {% empty %}
     <li>No workouts yet.</li>

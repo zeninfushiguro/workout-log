@@ -1,16 +1,20 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workout Log</title>
+  <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
 </head>
 <body>
   <nav>
-    <a href="{% url 'home' %}">Home</a>
+    <a class="brand" href="{% url 'home' %}">Workout Log</a>
     {% if user.is_authenticated %}
       <a href="{% url 'profile' %}">My Workouts</a>
       <a href="{% url 'exercise_list' %}">Exercises</a>
       <a href="{% url 'workout_create' %}">Log Workout</a>
-      <form method="post" action="{% url 'logout' %}" style="display:inline">
+      <form method="post" action="{% url 'logout' %}">
         {% csrf_token %}
         <button type="submit">Log out ({{ user.username }})</button>
       </form>
@@ -19,7 +23,8 @@
       <a href="{% url 'signup' %}">Sign up</a>
     {% endif %}
   </nav>
-  <hr>
-  {% block content %}{% endblock %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>
